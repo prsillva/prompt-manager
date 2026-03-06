@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Prompt Manager - Home{% endblock %}
+
+{% block content %}
+<div class="hero-section rounded-3 text-center mb-4">
+    <h1><i class="bi bi-chat-square-text"></i> Prompt Manager</h1>
+    <p class="lead mb-4">Organize, categorize e reutilize seus prompts.</p>
+    <a href="{{ url_for('prompts.create') }}" class="btn btn-light btn-lg">
+        <i class="bi bi-plus-lg"></i> Criar Novo Prompt
+    </a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card stats-card text-center p-4">
+            <div class="card-body">
+                <h2 class="display-4 fw-bold text-primary">{{ total_prompts }}</h2>
+                <p class="text-muted mb-0">Prompts Cadastrados</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card stats-card p-4">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Prompts Recentes</h5>
+                {% if recent_prompts %}
+                    <ul class="list-group list-group-flush">
+                        {% for prompt in recent_prompts %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <a href="{{ url_for('prompts.view', id=prompt.id) }}" class="text-decoration-none">
+                                    {{ prompt.title }}
+                                </a>
+                                {% if prompt.category %}
+                                    <span class="badge bg-secondary">{{ prompt.category }}</span>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted mb-0">Nenhum prompt cadastrado ainda.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

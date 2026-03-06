@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}{{ "Editar" if prompt else "Novo" }} Prompt - Prompt Manager{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h2 class="mb-4">{{ "Editar" if prompt else "Novo" }} Prompt</h2>
+
+        <form method="POST">
+            <div class="mb-3">
+                <label for="title" class="form-label">Título *</label>
+                <input type="text" class="form-control" id="title" name="title" value="{{ title }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="content" class="form-label">Conteúdo *</label>
+                <textarea class="form-control" id="content" name="content" rows="10" required>{{ content }}</textarea>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="category" class="form-label">Categoria</label>
+                    <input type="text" class="form-control" id="category" name="category" value="{{ category }}" placeholder="Ex: Código, Escrita, Análise">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="tags" class="form-label">Tags</label>
+                    <input type="text" class="form-control" id="tags" name="tags" value="{{ tags }}" placeholder="Separadas por vírgula">
+                    <div class="form-text">Ex: python, refatoração, debug</div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg"></i> {{ "Salvar" if prompt else "Criar" }}
+                </button>
+                <a href="{{ url_for('prompts.list_prompts') }}" class="btn btn-outline-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
